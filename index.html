@@ -63,15 +63,13 @@
       box-shadow: 0 1px 0 rgba(201,162,39,0.15), 0 8px 32px rgba(0,0,0,0.6);
       padding: 0.75rem 2.5rem;
     }
-    .nav-logo img {
-      height: 62px; width: auto;
-      filter:
-        drop-shadow(0 0 28px rgba(201,162,39,0.65))
-        drop-shadow(0 0 10px rgba(201,162,39,0.4))
-        drop-shadow(0 3px 14px rgba(0,0,0,0.95));
-      transition: height 0.35s ease, filter 0.4s ease;
-    }
-    nav.scrolled .nav-logo img { height: 52px; }
+    .logo-mark { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; transition: opacity 0.2s ease; }
+    .logo-mark:hover { opacity: 0.82; }
+    .logo-mark-name { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: var(--cream); letter-spacing: -0.015em; line-height: 1; transition: font-size 0.35s ease; }
+    .logo-mark-sub { display: flex; align-items: center; gap: 0.45rem; }
+    .logo-mark-line { display: block; width: 1.1rem; height: 1px; background: var(--gold); opacity: 0.75; }
+    .logo-mark-label { font-family: 'Montserrat', sans-serif; font-size: 0.46rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+    nav.scrolled .logo-mark-name { font-size: 1.55rem; }
     .nav-links { display: flex; gap: 2.5rem; list-style: none; }
     .nav-links a { font-size: 0.67rem; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; color: rgba(245,237,216,0.55); text-decoration: none; transition: color 0.2s ease; }
     .nav-links a:hover { color: var(--gold); }
@@ -344,7 +342,8 @@
     /* FOOTER */
     footer { background: var(--black); padding: 4.5rem 2.5rem 2rem; }
     .footer-top { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 3.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(245,237,216,0.06); }
-    .ft-logo img { height: 52px; filter: drop-shadow(0 0 22px rgba(201,162,39,0.55)) drop-shadow(0 2px 10px rgba(0,0,0,0.9)); }
+    .ft-logo .logo-mark-name { font-size: 1.55rem; }
+    .ft-logo .logo-mark-label { color: rgba(201,162,39,0.65); }
     .ft-tagline  { font-size: 0.82rem; font-weight: 300; line-height: 1.8; color: rgba(245,237,216,0.27); margin-top: 1rem; }
     .ft-socials  { display: flex; gap: 0.7rem; margin-top: 1.75rem; }
     .soc { width: 38px; height: 38px; border: 1px solid rgba(245,237,216,0.08); display: flex; align-items: center; justify-content: center; color: rgba(245,237,216,0.24); text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease; }
@@ -440,7 +439,14 @@
 <!-- NAV -->
 <nav id="nav">
   <div class="nav-logo">
-    <a href="#"><img src="brand_assets/clarkes%20logo%20transparant.png" alt="Clarke's Bar"></a>
+    <a href="#" class="logo-mark">
+      <span class="logo-mark-name">Clarke's Bar</span>
+      <div class="logo-mark-sub">
+        <span class="logo-mark-line"></span>
+        <span class="logo-mark-label">Winebar &amp; Spirits</span>
+        <span class="logo-mark-line"></span>
+      </div>
+    </a>
   </div>
   <ul class="nav-links" id="nav-links">
     <li><a href="#about" data-i18n="nav-story">Our Story</a></li>
@@ -859,7 +865,16 @@
 <footer>
   <div class="footer-top">
     <div>
-      <div class="ft-logo"><img src="brand_assets/clarkes%20logo%20transparant.png" alt="Clarke's Bar"></div>
+      <div class="ft-logo">
+        <a href="#" class="logo-mark">
+          <span class="logo-mark-name">Clarke's Bar</span>
+          <div class="logo-mark-sub">
+            <span class="logo-mark-line"></span>
+            <span class="logo-mark-label">Winebar &amp; Spirits</span>
+            <span class="logo-mark-line"></span>
+          </div>
+        </a>
+      </div>
       <p class="ft-tagline" data-i18n-html="ft-tagline">Irish Pub · Winebar & Spirits<br>Est. 2006 · Playa Flamenca, Alicante.<br>Your home away from home on the Costa Blanca.</p>
       <div class="ft-socials">
         <a href="#" class="soc" aria-label="Facebook">
